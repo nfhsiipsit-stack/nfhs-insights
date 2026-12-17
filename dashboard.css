@@ -1,0 +1,564 @@
+/* ============================================================
+   PROJECT: NFHS Insights
+   COURSE: Python Data Analytics and Dashboard Development
+   MODULE: dashboard.css
+   DAY 07: DASHBOARD STYLING AND RESPONSIVE DESIGN
+   CSS controls appearance; Python controls data and logic.
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   1. GLOBAL LAYOUT
+   Purpose: Set the page background, text colour and outer spacing.
+   Concepts: selectors, padding, rem units and colours.
+   ------------------------------------------------------------ */
+
+.stApp {
+    background-color: #FFFFFF;
+    color: #173C68;
+}
+
+.block-container {
+    max-width: 100%;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+}
+
+[data-testid="stHeader"] {
+    background: transparent;
+}
+
+[data-testid="stVerticalBlock"] {
+    gap: 0.8rem;
+}
+
+h1, h2, h3, h4 {
+    color: #173C68;
+}
+
+
+/* ------------------------------------------------------------
+   2. INSTITUTIONAL HEADER
+   Purpose: Arrange the three header sections using Flexbox.
+   Concepts: flex, alignment, gradients and clamp() for flexible font sizes.
+   ------------------------------------------------------------ */
+
+.nfhs-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(
+        110deg,
+        #B5D0F5,
+        #E3EEFF,
+        #B5D0F5
+    );
+    padding: 20px 28px;
+    min-height: 110px;
+    border-bottom: 1px solid #A9C7EA;
+}
+
+.header-left,
+.header-right {
+    flex: 0 0 120px;
+    text-align: center;
+}
+
+.header-icon {
+    font-size: 42px;
+}
+
+.header-center {
+    flex: 1;
+    text-align: center;
+}
+
+.header-title {
+    font-size: clamp(20px, 2.5vw, 38px);
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #082D58;
+    line-height: 1.2;
+}
+
+.header-subtitle {
+    font-size: 15px;
+    color: #174C79;
+    margin-top: 7px;
+    font-weight: 500;
+}
+
+.header-label {
+    font-size: 11px;
+    color: #174C79;
+    font-weight: 600;
+}
+
+
+/* ------------------------------------------------------------
+   3. CATEGORY PANEL
+   Purpose: Style category buttons, hover effects and the selected category.
+   Streamlit widget keys identify the corresponding buttons.
+   ------------------------------------------------------------ */
+
+.sidebar-title {
+    background-color: #168BDB;
+    color: white;
+    text-align: center;
+    padding: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 20px;
+    margin-bottom: 14px;
+    box-shadow: 0 3px 8px rgba(22,139,219,0.2);
+}
+
+.sidebar-heading {
+    color: #173C68;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+}
+
+.st-key-category_0 button,
+.st-key-category_1 button,
+.st-key-category_2 button,
+.st-key-category_3 button {
+    width: 100%;
+    min-height: 66px;
+    border: none;
+    border-radius: 4px 35px 35px 4px;
+    color: #173C68;
+    font-weight: 600;
+    text-align: left;
+    justify-content: flex-start;
+    padding: 10px 15px;
+    transition: filter 0.2s ease;
+}
+
+.st-key-category_0 button {
+    background-color: #FFB5BD;
+}
+
+.st-key-category_1 button {
+    background-color: #FFDFB9;
+}
+
+.st-key-category_2 button {
+    background-color: #FFFFB3;
+}
+
+.st-key-category_3 button {
+    background-color: #B8F8CB;
+}
+
+.st-key-category_0 button:hover,
+.st-key-category_1 button:hover,
+.st-key-category_2 button:hover,
+.st-key-category_3 button:hover {
+    filter: brightness(0.94);
+    color: #082D58;
+}
+
+.selected-category {
+    background-color: #E4F3FB;
+    border-left: 4px solid #236BC0;
+    padding: 10px;
+    font-size: 13px;
+    border-radius: 4px;
+    color: #173C68;
+}
+
+
+/* ------------------------------------------------------------
+   4. FILTER CONTROLS
+   Purpose: Style dropdowns, widget labels and the Reset button.
+   Attribute selectors target Streamlit-generated elements.
+   ------------------------------------------------------------ */
+
+[data-baseweb="select"] > div {
+    border-radius: 20px;
+    background-color: #FFFFFF;
+    border: 1px solid #CBD5E1;
+}
+
+[data-testid="stWidgetLabel"] p {
+    font-size: 13px;
+    font-weight: 600;
+    color: #173C68;
+}
+
+.st-key-reset_filters button {
+    background-color: #168BDB;
+    color: white;
+    border: none;
+    border-radius: 20px;
+    font-weight: 600;
+}
+
+.st-key-reset_filters button:hover {
+    background-color: #1555A4;
+    color: white;
+}
+
+
+/* ------------------------------------------------------------
+   5. CATEGORY HEADING
+   Purpose: Display the selected category heading and icon.
+   Border radius rounds the top corners.
+   ------------------------------------------------------------ */
+
+.category-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background-color: #D2EBFA;
+    padding: 14px 18px;
+    border-radius: 14px 14px 0 0;
+    color: #173C68;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.category-heading-icon {
+    font-size: 28px;
+}
+
+
+/* ------------------------------------------------------------
+   6. INDICATOR CARDS
+   Purpose: Style cards, survey values, icons and change labels.
+   Flexbox aligns values; transitions animate hover effects.
+   ------------------------------------------------------------ */
+
+.indicator-card {
+    background: linear-gradient(
+        135deg,
+        #FFFFFF,
+        #EAF6FC
+    );
+    border: 1px solid #D6E9F5;
+    border-radius: 18px;
+    padding: 16px;
+    min-height: 170px;
+    height: 100%;
+    box-shadow: 0 4px 12px rgba(23,60,104,0.08);
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.indicator-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 18px rgba(23,60,104,0.12);
+}
+
+.indicator-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 52px;
+    margin-bottom: 14px;
+}
+
+.indicator-icon {
+    font-size: 32px;
+    flex-shrink: 0;
+}
+
+.indicator-name {
+    color: #174C79;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.indicator-values {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background-color: rgba(255,255,255,0.75);
+    border-radius: 10px;
+    padding: 12px 5px;
+}
+
+.round-value {
+    flex: 1;
+    text-align: center;
+}
+
+.round-label {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.round-number {
+    font-size: clamp(20px, 2vw, 30px);
+    font-weight: 800;
+}
+
+.nfhs4 {
+    color: #174C79;
+}
+
+.nfhs5 {
+    color: #B33EAA;
+}
+
+.value-divider {
+    width: 1px;
+    height: 48px;
+    background-color: #D6E9F5;
+}
+
+.indicator-change {
+    text-align: center;
+    margin-top: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #526B80;
+}
+
+.indicator-unit {
+    text-align: center;
+    color: #64748B;
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+
+/* ------------------------------------------------------------
+   7. CHART SELECTION BUTTONS
+   Purpose: Style segmented controls used for chart selection.
+   ------------------------------------------------------------ */
+
+[data-testid="stSegmentedControl"] {
+    background-color: #E4F3FB;
+    border-radius: 10px;
+    padding: 6px;
+}
+
+[data-testid="stSegmentedControl"] button {
+    font-weight: 600;
+    border-radius: 7px;
+}
+
+
+/* ------------------------------------------------------------
+   8. CHART CONTAINER
+   Purpose: Style chart headings and Plotly chart containers.
+   ------------------------------------------------------------ */
+
+.chart-heading {
+    background-color: #0099B0;
+    color: white;
+    text-align: center;
+    font-size: 19px;
+    font-weight: 700;
+    padding: 12px;
+    border-radius: 10px 10px 0 0;
+}
+
+[data-testid="stPlotlyChart"] {
+    background-color: #DFF5FA;
+    border: 1px solid #C6E4EB;
+    border-radius: 10px;
+    padding: 10px;
+}
+
+
+/* ------------------------------------------------------------
+   9. DATA TABLE
+   Purpose: Style table headings, cells and alternating row colours.
+   overflow-x allows horizontal scrolling on narrow screens.
+   ------------------------------------------------------------ */
+
+.nfhs-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    color: #173C68;
+}
+
+.nfhs-table th {
+    background-color: #0099B0;
+    color: white;
+    padding: 12px;
+    border: 1px solid #A6C8D1;
+    text-align: center;
+    font-weight: 700;
+}
+
+.nfhs-table td {
+    padding: 11px;
+    border: 1px solid #A6C8D1;
+}
+
+.nfhs-table tbody tr:nth-child(odd) {
+    background-color: #F7FCFF;
+}
+
+.nfhs-table tbody tr:nth-child(even) {
+    background-color: #C3E4EA;
+}
+
+.nfhs-table tbody tr:hover {
+    background-color: #A9D7E5;
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 8px;
+}
+
+
+/* ------------------------------------------------------------
+   10. EXPORT BUTTON
+   Purpose: Style the Excel download button and its hover state.
+   ------------------------------------------------------------ */
+
+[data-testid="stDownloadButton"] button {
+    background-color: #239E46;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+[data-testid="stDownloadButton"] button:hover {
+    background-color: #198038;
+    color: white;
+}
+
+
+/* ------------------------------------------------------------
+   11. RESEARCH INSIGHTS
+   Purpose: Style the descriptive research findings panel (not AI).
+   ------------------------------------------------------------ */
+
+.research-insight {
+    background-color: #E4F3FB;
+    border-left: 5px solid #236BC0;
+    padding: 16px;
+    border-radius: 8px;
+    color: #173C68;
+    line-height: 1.6;
+}
+
+.insight-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+
+/* ------------------------------------------------------------
+   12. FOOTER
+   Purpose: Style the project footer.
+   ------------------------------------------------------------ */
+
+.nfhs-footer {
+    background-color: #236BC0;
+    color: white;
+    padding: 15px;
+    text-align: center;
+    font-size: 12px;
+    border-radius: 6px;
+    margin-top: 20px;
+    line-height: 1.7;
+}
+
+
+/* ------------------------------------------------------------
+   13. RESPONSIVE DESIGN
+   Purpose: Apply alternate spacing and font sizes on screens up to 768px.
+   A media query makes the layout adapt to smaller screens.
+   ------------------------------------------------------------ */
+
+@media (max-width: 768px) {
+
+    .block-container {
+        padding-left: 0.6rem;
+        padding-right: 0.6rem;
+    }
+
+    .nfhs-header {
+        padding: 15px 10px;
+        min-height: 90px;
+    }
+
+    .header-left,
+    .header-right {
+        display: none;
+    }
+
+    .header-title {
+        font-size: 22px;
+    }
+
+    .header-subtitle {
+        font-size: 12px;
+    }
+
+    .indicator-card {
+        padding: 12px;
+        min-height: 150px;
+    }
+
+    .indicator-name {
+        font-size: 13px;
+    }
+
+    .round-number {
+        font-size: 23px;
+    }
+
+    .chart-heading {
+        font-size: 16px;
+    }
+}
+
+/* ------------------------------------------------------------
+   14. MAIN NAVIGATION
+   Purpose: Style the Streamlit navigation and selected tab.
+   Concepts: widget keys, attribute selectors and !important.
+   !important preserves the existing overrides of widget styles.
+   ------------------------------------------------------------ */
+.st-key-main_navigation {
+    background-color: #236BC0;
+    padding: 4px 12px;
+    border-radius: 0 0 5px 5px;
+}
+
+.st-key-main_navigation
+[data-testid="stSegmentedControl"] {
+    background: transparent;
+    padding: 0;
+}
+
+.st-key-main_navigation button {
+    border: none;
+    background-color: transparent !important;
+    color: #FFFFFF !important;
+}
+
+.st-key-main_navigation button p,
+.st-key-main_navigation button span {
+    color: inherit !important;
+}
+
+.st-key-main_navigation button[aria-checked="true"],
+.st-key-main_navigation button[aria-pressed="true"] {
+    background-color: #FFFFFF !important;
+    color: #236BC0 !important;
+}
+
+.st-key-main_navigation button:hover {
+    background-color: #DCEBFF !important;
+    color: #236BC0 !important;
+}
+
+/* END OF DAY 07: Dashboard styling completed. */
