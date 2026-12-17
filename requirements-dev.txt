@@ -1,0 +1,22 @@
+
+# ============================================================
+# PROJECT: NFHS Insights
+# MODULE: requirements-dev.txt
+# PURPOSE: Student learning and development environment
+# PYTHON VERSION: 3.12
+# ============================================================
+
+# Install all dashboard dependencies
+-r requirements.txt
+
+# Numerical and scientific calculations
+numpy==2.5.5
+
+# Basic data visualization
+matplotlib==3.11.2
+
+# Statistical data visualization
+seaborn==0.13.2
+
+# Jupyter Notebook execution
+ipykernel==7.4.0

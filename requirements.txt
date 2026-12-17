@@ -1,0 +1,19 @@
+
+# ============================================================
+# PROJECT: NFHS Insights
+# COURSE: Python Data Analytics and Dashboard Development
+# MODULE: requirements.txt
+# PYTHON VERSION: 3.12
+# ============================================================
+
+# Data loading, cleaning, processing and analysis
+pandas==3.1.2
+
+# Interactive charts and data visualization
+plotly==7.2.0
+
+# Interactive web dashboard development
+streamlit==1.68.0
+
+# Reading and exporting Excel files
+openpyxl==3.1.5

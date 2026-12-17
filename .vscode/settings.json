@@ -1,0 +1,41 @@
+
+// ============================================================
+// PROJECT: NFHS Insights
+// COURSE: Python Data Analytics and Dashboard Development
+// MODULE: .vscode/settings.json
+// PURPOSE: Visual Studio Code Workspace Configuration
+// ============================================================
+
+{
+    // 1. PYTHON INTERPRETER
+    // Use Python from the project's virtual environment.
+    "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python",
+
+
+    // 2. AUTOMATIC ENVIRONMENT ACTIVATION
+    // Automatically activate the selected Python environment
+    // when a new terminal is opened.
+    "python.terminal.activateEnvironment": true,
+
+
+    // 3. DEFAULT TERMINAL
+    // Use Bash as the default terminal in GitHub Codespaces.
+    "terminal.integrated.defaultProfile.linux": "bash",
+
+
+    // 4. VIRTUAL ENVIRONMENT PATH
+    // Give priority to Python and pip from the virtual environment.
+    "terminal.integrated.env.linux": {
+        "PATH": "${workspaceFolder}/.venv/bin:${env:PATH}"
+    },
+
+
+    // 5. AUTOMATIC FILE SAVING
+    // Automatically save files after a short delay.
+    "files.autoSave": "afterDelay",
+
+
+    // 6. AUTO SAVE DELAY
+    // Save modified files after 1000 milliseconds (1 second).
+    "files.autoSaveDelay": 1000
+}

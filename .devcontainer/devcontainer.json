@@ -1,0 +1,74 @@
+
+// ============================================================
+// PROJECT: NFHS Insights
+// COURSE: Python Data Analytics and Dashboard Development
+// MODULE: .devcontainer/devcontainer.json
+// PURPOSE: Automated GitHub Codespaces Configuration
+// ============================================================
+
+{
+    // 1. Development environment name
+    "name": "Python Dashboard Learning Environment",
+
+    // 2. Base environment with Python 3.12 and Debian Linux
+    "image": "mcr.microsoft.com/devcontainers/python:1-3.12-bookworm",
+
+    // 3. Use a non-root development user
+    "remoteUser": "vscode",
+
+    // 4. Automatically configure the Python environment
+    // Execute this script after creating the container
+    "postCreateCommand": "bash setup.sh",
+
+    // 5. Configure Visual Studio Code
+    "customizations": {
+        "vscode": {
+
+            // Automatically install required extensions
+            "extensions": [
+                "ms-python.python",
+                "ms-python.vscode-pylance",
+                "ms-python.debugpy",
+                "ms-toolsai.jupyter"
+            ],
+
+            // Configure Python and terminal settings
+            "settings": {
+
+                // Select the project's virtual environment
+                "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python",
+
+                // Automatically activate the Python environment
+                "python.terminal.activateEnvironment": true,
+
+                // Use Bash as the default Linux terminal
+                "terminal.integrated.defaultProfile.linux": "bash",
+
+                // Give priority to virtual environment executables
+                "terminal.integrated.env.linux": {
+                    "PATH": "${workspaceFolder}/.venv/bin:${env:PATH}"
+                }
+            }
+        }
+    },
+
+    // 6. Forward the Streamlit application port
+    "forwardPorts": [
+        8501
+    ],
+
+    // 7. Configure Streamlit port behaviour
+    "portsAttributes": {
+        "8501": {
+            "label": "Streamlit Dashboard",
+            "onAutoForward": "openBrowser"
+        }
+    },
+
+    // 8. Minimum development machine requirements
+    "hostRequirements": {
+        "cpus": 2,
+        "memory": "8gb",
+        "storage": "32gb"
+    }
+}
